@@ -8,7 +8,7 @@ Uses **hybrid sensing** (**`BH1750`** I2C ambient lux + **`HLK-LD2410C`** 24GHz 
 
 ## ✨ How It Works
 
-1. **Zero-Destruction USB Pass-Through:** Because the vanity's inline touch controller defaults to **OFF** on power loss, the Pico leaves `+5V` connected via a high-side `NDP6020P` P-channel MOSFET (`GP15 = HIGH`) 99.9% of the time—the factory touch switch works normally.
+1. **Zero-Destruction USB Pass-Through:** Because the vanity's inline touch controller defaults to **OFF** on power loss, the Pico leaves `+5V` connected via a high-side `SUP53P06-20-E3` P-channel MOSFET (`GP15 = HIGH`) 99.9% of the time—the factory touch switch works normally.
 2. **Stationary Presence with Distance Gating (`HLK-LD2410C`):** Parses the 256,000-baud binary radar stream on `UART1` (`F4 F3 F2 F1 ... F8 F7 F6 F5`) to detect subtle breathing/micro-movements within **`150 cm`** of the vanity (ignoring people walking across the room or sleeping in bed!). Automatically falls back to the hardware `OUT` pin (`GP14`) if UART frames drop.
 3. **Self-Illumination-Safe Darkness Detection (`BH1750`):** Combines an absolute dark lux threshold (`<= 25 lx`) with a rolling baseline **ceiling-light step-drop detector** (`>= 45%` sudden lux drop) so the vanity's own LEDs can't fool the sensor.
 4. **One-Shot Cutoff & Cooldown:** Once dark + vacant for **2 minutes** (or vacant for **20 minutes** daytime failsafe), `GP15` pulses `LOW` for **2.0 seconds** to shut off the lights, immediately restores `HIGH` so the touch button stays live, and disarms until someone returns to the vanity—preventing endless power-cycling all night.

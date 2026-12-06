@@ -8,7 +8,7 @@ Because the vanity's inline touch controller **defaults to OFF on power cycle**,
 ## Architecture & Hardware Stack
 - **Architecture:** Option 1 — Non-Destructive 5V USB Pass-Through (Auto-Off).
 - **MCU:** Raspberry Pi Pico (RP2040) or Pico 2 (RP2350), programmed in **C++17 with the official Raspberry Pi Pico SDK**.
-- **Power Switch (Recommended High-Side):** `NDP6020P` P-channel logic-level TO-220 MOSFET (`-20V`, `-24A`, `Rds(on) <= 50 mΩ @ -4.5V`) driven by a `2N3904` NPN transistor so the Pico's `3.3V` GPIO applies a full `-5.0V` gate drive and never lifts `GND`.
+- **Power Switch (Recommended High-Side):** `SUP53P06-20-E3` (Vishay, active TO-220AB P-channel logic-level MOSFET, `-60V`, `-53A`, `Rds(on) <= 25 mΩ @ -4.5V`) driven by a `2N3904` NPN transistor so the Pico's `3.3V` GPIO applies a full `-5.0V` gate drive and never lifts `GND`.
   - *Alternative Low-Side:* `IRLB8721PbF` N-channel TO-220 MOSFET on `GND`. **Both topologies share identical GPIO polarity:** `GP15 HIGH = Pass-Through ON`, `GP15 LOW = Power Cut OFF`.
 - **Hybrid Sensors:**
   - **BH1750 (GY-302)** I2C ambient lux sensor (`0x23`, command `0x10`, `lux = raw / 1.2`) — detects room darkness and sharp ceiling-light-off step drops.

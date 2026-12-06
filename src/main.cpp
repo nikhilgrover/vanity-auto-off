@@ -27,7 +27,7 @@ int main() {
   stdio_init_all();
 
   // Initialize MOSFET control pin HIGH immediately so vanity touch switch works right on boot.
-  // Polarity is identical for both High-Side (NDP6020P + 2N3904) and Low-Side (IRLB8721):
+  // Polarity is identical for both High-Side (SUP53P06-20-E3 + 2N3904) and Low-Side (IRLB8721):
   //   HIGH = Pass-Through ON, LOW = 2.0s Power Cutoff.
   gpio_init(vanity::PinConfig::kMosfetCtrlPin);
   gpio_set_dir(vanity::PinConfig::kMosfetCtrlPin, GPIO_OUT);

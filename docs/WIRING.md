@@ -47,16 +47,16 @@ Verified against the official Raspberry Pi Pico datasheet:
 
 ---
 
-## 3. Recommended High-Side `+5V` Switch Schematic (`NDP6020P` + `2N3904`)
+## 3. Recommended High-Side `+5V` Switch Schematic (`SUP53P06-20-E3` + `2N3904`)
 
-Looking at the **front (printed face)** of the TO-220 `NDP6020P` with pins pointing down:
+Looking at the **front (printed face)** of the TO-220AB `SUP53P06-20-E3` with pins pointing down:
 - **Pin 1 (Left):** Gate (`G`)
 - **Pin 2 (Middle / Tab):** Drain (`D`)
 - **Pin 3 (Right):** Source (`S`)
 
 ```
 Vanity USB-A Male                                              USB-A Female (to Vanity Light)
-  +5V_IN ──┬──────────────────────────────────────┬───────[S]  NDP6020P (P-MOSFET)  [D]────> +5V_OUT
+  +5V_IN ──┬──────────────────────────────────────┬───────[S] SUP53P06-20-E3 (P-FET) [D]───> +5V_OUT
            │                                      │                    [G]
            │    1N5819 (stripe -> VSYS)         10kΩ                    │
            ├───▶|───> Pico VSYS (Pin 39)          └─────────────────────┤
@@ -70,7 +70,7 @@ Vanity USB-A Male                                              USB-A Female (to 
 ```
 
 ### How It Works
-- **`GP15 = HIGH (3.3V)` (Normal Pass-Through):** `2N3904` turns ON → pulls `NDP6020P` Gate to `0V` → $V_{GS} = -5.0\text{V}$ → MOSFET fully saturated (`≤ 50 mΩ`) → vanity light receives clean `+5V` and touch switch works normally.
+- **`GP15 = HIGH (3.3V)` (Normal Pass-Through):** `2N3904` turns ON → pulls `SUP53P06-20-E3` Gate to `0V` → $V_{GS} = -5.0\text{V}$ → MOSFET fully saturated (`≤ 25 mΩ`, ~0.05V drop @ 2A) → vanity light receives clean `+5V` and touch switch works normally.
 - **`GP15 = LOW (0V)` (2.0s Auto-Off Pulse):** `2N3904` turns OFF → `10 kΩ` pull-up brings Gate to `+5V` → $V_{GS} = 0\text{V}$ → `+5V_OUT` cleanly disconnected → after 2.0 seconds, `GP15` returns `HIGH` and the vanity controller powers back up in its **OFF** state.
 
 ---

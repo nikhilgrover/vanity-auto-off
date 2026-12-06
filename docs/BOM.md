@@ -17,7 +17,7 @@ All parts are **breadboard-friendly (2.54mm / TO-220 / through-hole)** and verif
 ### Recommended: High-Side `+5V` Switch (Zero Ground Lift, Full `-5V` Gate Drive)
 | Qty | Component | Exact Part / Spec | Datasheet Verification | Est. Cost |
 | :-: | :--- | :--- | :--- | :---: |
-| 1 | **P-Channel Logic MOSFET** | **`NDP6020P`** (onsemi, TO-220) | `-20V`, `-24A`, $R_{DS(on)} \le 50\text{ m}\Omega$ @ $V_{GS}=-4.5\text{V}$ (~0.20W @ 2A, no heatsink needed). *Do NOT use `FQP27P06` (needs 10V gate!)* | $1.50 |
+| 1 | **P-Channel Logic MOSFET** | **`SUP53P06-20-E3`** (Vishay, TO-220AB — **Active**) | `-60V`, `-53A`, $R_{DS(on)} \le 25\text{ m}\Omega$ @ $V_{GS}=-4.5\text{V}$ (~0.10W @ 2A, no heatsink needed). *Replaces obsolete `NDP6020P`; do NOT use `FQP27P06` (needs 10V gate!)* | $2.00 |
 | 1 | **NPN Gate Driver Transistor** | **`2N3904`** or **`2N2222A`** (TO-92) | Driven by Pico `3.3V` GPIO; pulls `NDP6020P` gate cleanly to `0V` for full `-5.0V` $V_{GS}$ | $0.15 |
 | 2 | **Resistors** | `10 kΩ` (1/4W) × 1, `1 kΩ` (1/4W) × 1 | `10 kΩ` Gate-to-Source pull-up on `NDP6020P`; `1 kΩ` base resistor on `2N3904` | $0.10 |
 
